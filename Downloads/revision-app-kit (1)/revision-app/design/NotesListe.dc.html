@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Mes notes</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Caveat:wght@500;700&amp;family=Nunito:wght@600;700;800&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8E36C9}a:hover{color:#6E2299}
+.grid{background-color:#FFFFFF;background-image:linear-gradient(#EFE7F5 1px,transparent 1px),linear-gradient(90deg,#EFE7F5 1px,transparent 1px);background-size:18px 18px}
+</style>
+</helmet>
+<div style="width: 834px; height: 1194px; box-sizing: border-box; background: #FFF6FA; font-family: 'Nunito', system-ui, sans-serif; color: #3D2A47; padding: 40px 44px; display: flex; flex-direction: column; position: relative; overflow: hidden; gap: 22px">
+  <svg width="84" height="52" viewBox="0 0 64 40" style="position: absolute; top: 40px; right: 48px; transform: rotate(10deg)" aria-hidden="true"><path d="M32 20C22 5 5 2 3 12c-2 10 15 18 29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M32 20C42 5 59 2 61 12c2 10-15 18-29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M29 22l-7 16 9-5z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M35 22l7 16-9-5z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><rect x="27" y="14" width="10" height="12" rx="4" fill="#D6338A"></rect></svg>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <a href="Accueil.dc.html" style="font-weight: 700; font-size: 16px; text-decoration: none; min-height: 44px; display: flex; align-items: center">‹ Accueil</a>
+    <h1 style="margin: 0; font-family: 'Dancing Script', cursive; font-size: 64px; line-height: 1.05; color: #C2185B">Mes notes</h1>
+    <p style="margin: 0; font-size: 17px; color: #6B5A73">{{countLabel}}</p>
+  </div>
+  <div style="display: flex; gap: 8px; flex-wrap: wrap">
+    <sc-for list="{{subjects}}" as="s" hint-placeholder-count="4">
+      <button onClick="{{s.pick}}" style="{{s.style}}">{{s.label}}</button>
+    </sc-for>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 16px">
+    <sc-for list="{{notes}}" as="n" hint-placeholder-count="4">
+      <a href="{{n.href}}" style="{{n.frame}}">
+        <div class="grid" style="padding: 16px 20px; display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; gap: 8px; align-items: center">
+            <span style="{{n.typeStyle}}">{{n.type}}</span>
+            <span style="font-size: 13px; font-weight: 700; color: #6B5A73">{{n.chap}} · {{n.date}}</span>
+          </div>
+          <span style="font-family: 'Dancing Script', cursive; font-size: 34px; line-height: 1.1; color: #3D2A47">{{n.title}}</span>
+          <span style="font-family: 'Caveat', cursive; font-size: 26px; color: #6B5A73">{{n.excerpt}}</span>
+        </div>
+      </a>
+    </sc-for>
+  </div>
+  <div style="flex-grow: 1"></div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+    <a href="Notes.dc.html" style="min-height: 60px; border-radius: 20px; border: 2px solid #8E36C9; background: #FFFFFF; color: #8E36C9; text-decoration: none; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px">+ Note au clavier</a>
+    <a href="NotesStylet.dc.html" style="min-height: 60px; border-radius: 20px; background: #8E36C9; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px">+ Note au stylet</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":834,"height":1194}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { subject: 'Droit constitutionnel' }; }
+  renderVals() {
+    const cur = this.state.subject;
+    const pill = (on) => 'min-height: 44px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 14px; ' + (on ? 'background: #8E36C9; color: #FFFFFF; border: 2px solid #8E36C9;' : 'background: #FFFFFF; color: #6B5A73; border: 2px solid #EBD9F7;');
+    const subjects = ['Droit constitutionnel', 'Introduction au droit', 'Droit civil', 'Histoire des institutions'].map(s => ({ label: s, style: pill(cur === s), pick: () => this.setState({ subject: s }) }));
+    const chip = 'font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; ';
+    const notes = [
+      { title: 'La notion de Constitution', excerpt: 'Sens formel / sens matériel, souple ou rigide…', chap: 'La Constitution', date: 'hier', stylus: false },
+      { title: 'Schéma : séparation des pouvoirs', excerpt: 'Législatif · Exécutif · Judiciaire', chap: 'Les régimes politiques', date: '28 sept.', stylus: true },
+      { title: 'Présidentiel ou parlementaire ?', excerpt: 'Responsabilité du gouvernement, dissolution…', chap: 'Les régimes politiques', date: '25 sept.', stylus: false },
+      { title: 'Contrôle a priori / a posteriori', excerpt: 'Qui saisit le juge, et à quel moment', chap: 'Le contrôle de constitutionnalité', date: '22 sept.', stylus: true }
+    ].map(n => ({
+      ...n,
+      type: n.stylus ? 'Stylet' : 'Clavier',
+      typeStyle: chip + (n.stylus ? 'background: #FCDCEB; color: #A3124B;' : 'background: #EBD9F7; color: #6E2299;'),
+      href: n.stylus ? 'NotesStylet.dc.html' : 'Notes.dc.html',
+      frame: 'display: block; text-decoration: none; color: inherit; border-radius: 18px; overflow: hidden; border: 7px solid ' + (n.stylus ? '#F9C6DE' : '#E4C8F7') + ';'
+    }));
+    return { subjects, notes, countLabel: cur + ' · ' + notes.length + ' notes' };
+  }
+}
+</script>
+</body>
+</html>

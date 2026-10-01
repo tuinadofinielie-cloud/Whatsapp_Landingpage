@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Exercices – Droit constitutionnel</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Caveat:wght@500;700&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8E36C9}a:hover{color:#6E2299}
+.grid{background-color:#FFFFFF;background-image:linear-gradient(#EFE7F5 1px,transparent 1px),linear-gradient(90deg,#EFE7F5 1px,transparent 1px);background-size:18px 18px}
+</style>
+</helmet>
+<div style="width: 834px; height: 1194px; box-sizing: border-box; background: #FFF6FA; font-family: 'Nunito', system-ui, sans-serif; color: #3D2A47; padding: 40px 44px; display: flex; flex-direction: column; gap: 20px; position: relative; overflow: hidden">
+
+  <svg width="80" height="50" viewBox="0 0 64 40" style="position: absolute; top: 40px; right: 48px; transform: rotate(12deg)" aria-hidden="true"><path d="M32 20C22 5 5 2 3 12c-2 10 15 18 29 8z" fill="#DDB8F5" stroke="#8E36C9" stroke-width="2"></path><path d="M32 20C42 5 59 2 61 12c2 10-15 18-29 8z" fill="#DDB8F5" stroke="#8E36C9" stroke-width="2"></path><path d="M29 22l-7 16 9-5z" fill="#DDB8F5" stroke="#8E36C9" stroke-width="2"></path><path d="M35 22l7 16-9-5z" fill="#DDB8F5" stroke="#8E36C9" stroke-width="2"></path><rect x="27" y="14" width="10" height="12" rx="4" fill="#8E36C9"></rect></svg>
+
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <a href="Accueil.dc.html" style="font-weight: 700; font-size: 16px; text-decoration: none; min-height: 44px; display: flex; align-items: center">‹ Droit constitutionnel</a>
+    <h1 style="margin: 0; font-family: 'Dancing Script', cursive; font-size: 60px; line-height: 1.05; color: #8E36C9">Mes exercices</h1>
+    <p style="margin: 0; font-size: 17px; color: #6B5A73">23 exercices · 9 importés · 14 créés par l'IA</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+    <button onClick="{{openImport}}" style="{{importBtn}}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5"></path><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"></path></svg>Importer des exos
+    </button>
+    <button onClick="{{openAi}}" style="{{aiBtn}}">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"></path></svg>Trouver des exos avec l'IA
+    </button>
+  </div>
+
+  <sc-if value="{{showList}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; gap: 6px; background: #F3E3F9; padding: 6px; border-radius: 999px; align-self: flex-start">
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="3">
+          <button onClick="{{f.pick}}" style="{{f.style}}">{{f.label}}</button>
+        </sc-for>
+      </div>
+      <sc-for list="{{exos}}" as="e" hint-placeholder-count="5">
+        <div style="{{e.frame}}">
+          <div class="grid" style="padding: 14px 18px; display: flex; align-items: center; gap: 16px">
+            <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px">
+              <div style="display: flex; gap: 6px; flex-wrap: wrap">
+                <span style="font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #FFFFFF; border: 2px solid #EBD9F7; color: #6B5A73">{{e.type}}</span>
+                <span style="{{e.levelStyle}}">{{e.level}}</span>
+                <span style="{{e.srcStyle}}">{{e.src}}</span>
+              </div>
+              <span style="font-family: 'Caveat', cursive; font-size: 30px; line-height: 1.1">{{e.title}}</span>
+              <span style="font-size: 13px; color: #6B5A73">{{e.meta}}</span>
+            </div>
+            <a href="{{e.href}}" style="min-height: 48px; padding: 0 18px; border-radius: 16px; background: #8E36C9; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 15px; display: flex; align-items: center">{{e.cta}}</a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showImport}}" hint-placeholder-val="{{ false }}">
+    <div style="border-radius: 22px; border: 10px solid #F9C6DE; overflow: hidden">
+      <div class="grid" style="padding: 24px 26px; display: flex; flex-direction: column; gap: 18px">
+        <h2 style="margin: 0; font-family: 'Dancing Script', cursive; font-size: 44px; color: #C2185B">Importer des exos</h2>
+        <div style="border-radius: 18px; border: 3px dashed #F4A9CD; background: #FFFFFF; padding: 18px; display: flex; align-items: center; gap: 16px">
+          <div style="width: 60px; height: 60px; border-radius: 14px; background: #FCDCEB; color: #A3124B; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">PDF</div>
+          <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-weight: 800; font-size: 17px">TD n°4 – Contrôle de constitutionnalité.pdf</span>
+            <span style="font-size: 14px; color: #6B5A73">5 pages · PDF, Word ou photo d'une feuille</span>
+          </div>
+          <button style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #EBD9F7; background: #FFFFFF; color: #6B5A73; font-family: inherit; font-weight: 800; font-size: 14px">Changer</button>
+        </div>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 800; font-size: 14px; color: #6B5A73">Chapitre
+          <select style="min-height: 52px; border-radius: 14px; border: 2px solid #EBD9F7; background: #FFFFFF; padding: 0 14px; font-family: inherit; font-size: 16px; font-weight: 700; color: #3D2A47"><option>Le contrôle de constitutionnalité</option><option>La Constitution</option><option>Les régimes politiques</option></select>
+        </label>
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 700; font-size: 16px"><input type="checkbox" checked style="width: 24px; height: 24px; accent-color: #C2185B">Le fichier contient les corrigés</label>
+          <label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 700; font-size: 16px"><input type="checkbox" style="width: 24px; height: 24px; accent-color: #C2185B">Sinon, proposer une correction par l'IA (à vérifier)</label>
+        </div>
+        <p style="margin: 0; font-family: 'Caveat', cursive; font-size: 26px; color: #6E2299">L'IA sépare chaque exercice du fichier et estime son niveau.</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <button onClick="{{close}}" style="min-height: 56px; border-radius: 18px; border: 2px solid #C2185B; background: #FFFFFF; color: #C2185B; font-family: inherit; font-weight: 800; font-size: 17px">Annuler</button>
+          <button onClick="{{close}}" style="min-height: 56px; border-radius: 18px; border: none; background: #C2185B; color: #FFFFFF; font-family: inherit; font-weight: 800; font-size: 17px">Importer</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{showAi}}" hint-placeholder-val="{{ false }}">
+    <div style="border-radius: 22px; border: 10px solid #E4C8F7; overflow: hidden">
+      <div class="grid" style="padding: 24px 26px; display: flex; flex-direction: column; gap: 18px">
+        <h2 style="margin: 0; font-family: 'Dancing Script', cursive; font-size: 44px; color: #8E36C9">Trouver des exos</h2>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-weight: 800; font-size: 14px; color: #6B5A73">Sur quels chapitres ?</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <sc-for list="{{chaps}}" as="c" hint-placeholder-count="3">
+              <button onClick="{{c.pick}}" style="{{c.style}}">{{c.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span style="font-weight: 800; font-size: 14px; color: #6B5A73">Type d'exercice</span>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap">
+            <sc-for list="{{types}}" as="t" hint-placeholder-count="4">
+              <button onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-weight: 800; font-size: 14px; color: #6B5A73">Niveau</span>
+            <div style="display: flex; gap: 8px">
+              <sc-for list="{{levels}}" as="l" hint-placeholder-count="3">
+                <button onClick="{{l.pick}}" style="{{l.style}}">{{l.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-weight: 800; font-size: 14px; color: #6B5A73">Combien ?</span>
+            <div style="display: flex; gap: 8px">
+              <sc-for list="{{counts}}" as="n" hint-placeholder-count="3">
+                <button onClick="{{n.pick}}" style="{{n.style}}">{{n.label}}</button>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <p style="margin: 0; font-family: 'Caveat', cursive; font-size: 26px; color: #6E2299">Basés sur tes cours importés et tes TD de cette matière.</p>
+        <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+          <button onClick="{{close}}" style="min-height: 56px; border-radius: 18px; border: 2px solid #8E36C9; background: #FFFFFF; color: #8E36C9; font-family: inherit; font-weight: 800; font-size: 17px">Annuler</button>
+          <button onClick="{{close}}" style="min-height: 56px; border-radius: 18px; border: none; background: #8E36C9; color: #FFFFFF; font-family: inherit; font-weight: 800; font-size: 17px">Créer les exos</button>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":834,"height":1194}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { panel: 'none', filter: 'all', chaps: ['Le contrôle de constitutionnalité'], types: ['Cas pratique', 'QCM'], level: 'Moyen', count: 10 };
+  }
+  renderVals() {
+    const st = this.state;
+    const pill = (on) => 'min-height: 44px; padding: 0 16px; border-radius: 999px; font-family: inherit; font-weight: 800; font-size: 14px; ' + (on ? 'background: #8E36C9; color: #FFFFFF; border: 2px solid #8E36C9;' : 'background: #FFFFFF; color: #6B5A73; border: 2px solid #EBD9F7;');
+    const seg = (on) => 'min-height: 44px; padding: 0 18px; border-radius: 999px; border: none; font-family: inherit; font-weight: 800; font-size: 15px; ' + (on ? 'background: #FFFFFF; color: #8E36C9;' : 'background: transparent; color: #6B5A73;');
+    const toggle = (key, v) => {
+      const cur = st[key];
+      this.setState({ [key]: cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v] });
+    };
+    const lvl = { Facile: 'background: #FCDCEB; color: #A3124B;', Moyen: 'background: #EBD9F7; color: #6E2299;', Difficile: 'background: #8E36C9; color: #FFFFFF;' };
+    const chip = 'font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; ';
+    const all = [
+      { type: 'Cas pratique', level: 'Difficile', mine: true, title: 'Révision de la Constitution sans référendum', meta: 'TD n°3.pdf · corrigé du prof', cta: 'Faire' },
+      { type: 'QCM', level: 'Facile', mine: false, title: 'Les traits du régime parlementaire', meta: 'Les régimes politiques · réussi 8/10', cta: 'Refaire' },
+      { type: 'Question de cours', level: 'Moyen', mine: false, title: 'Constitution souple et Constitution rigide', meta: 'La Constitution · pas encore fait', cta: 'Faire' },
+      { type: 'Dissertation (plan)', level: 'Difficile', mine: true, title: 'Le juge constitutionnel, gardien des libertés ?', meta: 'Annales 2024.pdf · correction IA à vérifier', cta: 'Faire' },
+      { type: 'Cas pratique', level: 'Moyen', mine: false, title: 'Le chef de l\u2019État peut-il dissoudre l\u2019Assemblée ?', meta: 'Les régimes politiques · pas encore fait', cta: 'Faire' }
+    ];
+    const exos = all.filter(e => st.filter === 'all' || (st.filter === 'mine') === e.mine).map(e => ({
+      ...e,
+      href: e.type === 'QCM' ? 'Exercices.dc.html' : 'ExoRedige.dc.html',
+      src: e.mine ? 'Importé' : 'IA',
+      srcStyle: chip + (e.mine ? 'background: #FCDCEB; color: #A3124B;' : 'background: #EBD9F7; color: #6E2299;'),
+      levelStyle: chip + lvl[e.level],
+      frame: 'border-radius: 18px; overflow: hidden; border: 7px solid ' + (e.mine ? '#F9C6DE' : '#E4C8F7') + ';'
+    }));
+    const btn = (on, color) => 'min-height: 64px; border-radius: 20px; font-family: inherit; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; gap: 10px; ' + (on ? 'background: ' + color + '; color: #FFFFFF; border: 2px solid ' + color + ';' : 'background: #FFFFFF; color: ' + color + '; border: 2px solid ' + color + ';');
+    return {
+      showList: st.panel === 'none',
+      showImport: st.panel === 'import',
+      showAi: st.panel === 'ai',
+      openImport: () => this.setState({ panel: 'import' }),
+      openAi: () => this.setState({ panel: 'ai' }),
+      close: () => this.setState({ panel: 'none' }),
+      importBtn: btn(st.panel === 'import', '#C2185B'),
+      aiBtn: btn(st.panel === 'ai', '#8E36C9'),
+      filters: [['all', 'Tous'], ['mine', 'Importés'], ['ia', 'Créés par l\u2019IA']].map(([id, label]) => ({ label, style: seg(st.filter === id), pick: () => this.setState({ filter: id }) })),
+      exos,
+      chaps: ['La Constitution', 'Les régimes politiques', 'Le contrôle de constitutionnalité'].map(c => ({ label: c, style: pill(st.chaps.includes(c)), pick: () => toggle('chaps', c) })),
+      types: ['Cas pratique', 'QCM', 'Question de cours', 'Commentaire d\u2019arrêt'].map(t => ({ label: t, style: pill(st.types.includes(t)), pick: () => toggle('types', t) })),
+      levels: ['Facile', 'Moyen', 'Difficile'].map(l => ({ label: l, style: pill(st.level === l), pick: () => this.setState({ level: l }) })),
+      counts: [5, 10, 15].map(n => ({ label: String(n), style: pill(st.count === n), pick: () => this.setState({ count: n }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

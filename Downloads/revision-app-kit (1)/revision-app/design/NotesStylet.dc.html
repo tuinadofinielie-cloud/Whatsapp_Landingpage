@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Note au stylet – Séparation des pouvoirs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Caveat:wght@500;700&amp;family=Nunito:wght@600;700;800&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8E36C9}a:hover{color:#6E2299}
+.grid{background-color:#FFFFFF;background-image:linear-gradient(#EFE7F5 1px,transparent 1px),linear-gradient(90deg,#EFE7F5 1px,transparent 1px);background-size:18px 18px}
+</style>
+</helmet>
+<div style="width: 834px; height: 1194px; box-sizing: border-box; background: #FFF6FA; font-family: 'Nunito', system-ui, sans-serif; color: #3D2A47; padding: 40px 44px; display: flex; flex-direction: column; position: relative; overflow: hidden; padding: 32px 36px; gap: 14px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="NotesListe.dc.html" style="font-weight: 700; font-size: 16px; text-decoration: none; min-height: 44px; display: flex; align-items: center">‹ Mes notes</a>
+    <div style="flex-grow: 1"></div>
+    <span style="font-size: 14px; font-weight: 700; color: #6B5A73">Enregistré sur la tablette</span>
+    <a href="NouvelleCarte.dc.html" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #8E36C9; background: #FFFFFF; color: #8E36C9; text-decoration: none; font-weight: 800; font-size: 15px; display: flex; align-items: center">Créer une flashcard</a>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border-radius: 18px; padding: 8px 12px; flex-wrap: wrap">
+    <sc-for list="{{tools}}" as="t" hint-placeholder-count="4">
+      <button onClick="{{t.pick}}" aria-label="{{t.label}}" style="{{t.style}}">
+        <sc-if value="{{t.isPen}}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></sc-if>
+        <sc-if value="{{t.isHl}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l-5 5v4h4l5-5"></path><path d="M14 4l6 6-7 7-6-6z"></path></svg></sc-if>
+        <sc-if value="{{t.isEraser}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 21h10"></path><path d="M3 15l9-9 6 6-7 7H7z"></path></svg></sc-if>
+        <sc-if value="{{t.isLasso}}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="9" rx="8" ry="5" stroke-dasharray="3 3"></ellipse><path d="M8 13c-2 2-1 6 2 6"></path></svg></sc-if>
+      </button>
+    </sc-for>
+    <div style="width: 1px; height: 28px; background: #EBD9F7; margin: 0 4px"></div>
+    <sc-for list="{{inks}}" as="c" hint-placeholder-count="4">
+      <button onClick="{{c.pick}}" aria-label="{{c.label}}" style="{{c.style}}"></button>
+    </sc-for>
+    <div style="width: 1px; height: 28px; background: #EBD9F7; margin: 0 4px"></div>
+    <sc-for list="{{sizes}}" as="s" hint-placeholder-count="3">
+      <button onClick="{{s.pick}}" aria-label="{{s.label}}" style="{{s.style}}"><span style="{{s.dot}}"></span></button>
+    </sc-for>
+    <div style="flex-grow: 1"></div>
+    <button aria-label="Annuler" style="width: 44px; height: 44px; border-radius: 12px; border: none; background: transparent; color: #3D2A47"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 14L4 9l5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg></button>
+    <button aria-label="Rétablir" style="width: 44px; height: 44px; border-radius: 12px; border: none; background: transparent; color: #3D2A47"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 14l5-5-5-5"></path><path d="M20 9H10a6 6 0 0 0 0 12h3"></path></svg></button>
+    <button aria-label="Ajouter un sticker" style="width: 44px; height: 44px; border-radius: 12px; border: none; background: #FFF0F6; display: flex; align-items: center; justify-content: center"><svg width="30" height="18" viewBox="0 0 64 40" style="" aria-hidden="true"><path d="M32 20C22 5 5 2 3 12c-2 10 15 18 29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M32 20C42 5 59 2 61 12c2 10-15 18-29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M29 22l-7 16 9-5z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M35 22l7 16-9-5z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><rect x="27" y="14" width="10" height="12" rx="4" fill="#D6338A"></rect></svg></button>
+  </div>
+
+  <div style="flex-grow: 1; border-radius: 18px; border: 12px solid #F9C6DE; position: relative">
+    <svg width="80" height="50" viewBox="0 0 64 40" style="position: absolute; top: -30px; left: 30px; transform: rotate(-12deg)" aria-hidden="true"><path d="M32 20C22 5 5 2 3 12c-2 10 15 18 29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M32 20C42 5 59 2 61 12c2 10-15 18-29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M29 22l-7 16 9-5z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M35 22l7 16-9-5z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><rect x="27" y="14" width="10" height="12" rx="4" fill="#D6338A"></rect></svg>
+    <svg width="36" height="36" viewBox="0 0 24 24" style="position: absolute; bottom: 90px; right: -18px" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="#FFE07A" stroke="#E0A800" stroke-width="1.2"></path></svg>
+    <div class="grid" style="height: 100%; box-sizing: border-box; border-radius: 6px; position: relative; overflow: hidden">
+      <span style="position: absolute; top: 34px; left: 0; right: 0; text-align: center; font-family: 'Dancing Script', cursive; font-size: 56px; color: #8E36C9">Séparation des pouvoirs</span>
+      <span style="position: absolute; top: 110px; left: 150px; width: 430px; height: 30px; background: #FFE07A; opacity: 0.55; border-radius: 6px; transform: rotate(-1deg)"></span>
+      <span style="position: absolute; top: 100px; left: 0; right: 0; text-align: center; font-family: 'Caveat', cursive; font-size: 32px; color: #3D2A47">Montesquieu, De l'esprit des lois (1748)</span>
+
+      <svg width="700" height="560" viewBox="0 0 700 560" style="position: absolute; top: 170px; left: 34px" aria-hidden="true">
+        <path d="M262 10c60-4 120-2 178 2 6 26 4 50-2 74-58 4-118 4-176 0-6-26-6-52 0-76z" fill="none" stroke="#8E36C9" stroke-width="3" stroke-linejoin="round"></path>
+        <path d="M350 92l-170 110M350 92v110M350 92l170 110" fill="none" stroke="#3D2A47" stroke-width="2.5" stroke-linecap="round"></path>
+        <path d="M170 200l10 2-4 9M350 200l0 0M520 200l-10 2 4 9" fill="none" stroke="#3D2A47" stroke-width="2.5" stroke-linecap="round"></path>
+        <path d="M30 214c90-4 180-2 210 2 4 40 2 76-2 112-70 6-140 4-208 0-6-38-4-76 0-114z" fill="none" stroke="#C2185B" stroke-width="3"></path>
+        <path d="M250 214c70-4 140-2 196 2 4 40 2 76-2 112-66 6-130 4-194 0-4-38-4-76 0-114z" fill="none" stroke="#C2185B" stroke-width="3"></path>
+        <path d="M462 214c70-4 140-2 206 2 4 40 2 76-2 112-68 6-136 4-204 0-4-38-4-76 0-114z" fill="none" stroke="#C2185B" stroke-width="3"></path>
+        <ellipse cx="378" cy="470" rx="96" ry="34" fill="none" stroke="#D6338A" stroke-width="3" transform="rotate(-3 378 470)"></ellipse>
+        <path d="M120 470c40 30 120 30 160 4" fill="none" stroke="#3D2A47" stroke-width="2.5" stroke-linecap="round"></path>
+        <path d="M270 468l12 6-10 9" fill="none" stroke="#3D2A47" stroke-width="2.5" stroke-linecap="round"></path>
+      </svg>
+      <span style="position: absolute; top: 188px; left: 0; right: 0; text-align: center; font-family: 'Caveat', cursive; font-size: 34px; font-weight: 700">Le pouvoir arrête le pouvoir</span>
+      <div style="position: absolute; top: 396px; left: 70px; width: 200px; text-align: center; font-family: 'Caveat', cursive; font-size: 28px; line-height: 1.15"><b style="color: #C2185B">Législatif</b><br>vote la loi<br>(Parlement)</div>
+      <div style="position: absolute; top: 396px; left: 290px; width: 186px; text-align: center; font-family: 'Caveat', cursive; font-size: 28px; line-height: 1.15"><b style="color: #C2185B">Exécutif</b><br>applique la loi<br>(Gouvernement)</div>
+      <div style="position: absolute; top: 396px; left: 502px; width: 196px; text-align: center; font-family: 'Caveat', cursive; font-size: 28px; line-height: 1.15"><b style="color: #C2185B">Judiciaire</b><br>tranche les litiges<br>(juges)</div>
+      <span style="position: absolute; top: 618px; left: 60px; font-family: 'Caveat', cursive; font-size: 30px; color: #3D2A47">but :</span>
+      <span style="position: absolute; top: 620px; left: 352px; font-family: 'Caveat', cursive; font-size: 34px; font-weight: 700; color: #C2185B">l'équilibre</span>
+      <span style="position: absolute; top: 700px; left: 60px; right: 60px; font-family: 'Caveat', cursive; font-size: 28px; color: #6E2299">→ éviter la concentration du pouvoir = protéger les libertés</span>
+    </div>
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: center; gap: 14px">
+    <button aria-label="Page précédente" style="width: 44px; height: 44px; border-radius: 999px; border: 2px solid #EBD9F7; background: #FFFFFF; color: #8E36C9; font-weight: 800; font-size: 20px">‹</button>
+    <span style="font-weight: 800; color: #6B5A73">Page 1 / 2</span>
+    <button aria-label="Page suivante" style="width: 44px; height: 44px; border-radius: 999px; border: 2px solid #EBD9F7; background: #FFFFFF; color: #8E36C9; font-weight: 800; font-size: 20px">›</button>
+    <button style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: none; background: #F3E3F9; color: #6E2299; font-family: inherit; font-weight: 800; font-size: 14px">+ Page</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":834,"height":1194}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tool: 'pen', ink: '#8E36C9', size: 2 }; }
+  renderVals() {
+    const st = this.state;
+    const tools = [['pen', 'Stylo'], ['hl', 'Surligneur'], ['eraser', 'Gomme'], ['lasso', 'Lasso de sélection']].map(([id, label]) => ({
+      label,
+      isPen: id === 'pen', isHl: id === 'hl', isEraser: id === 'eraser', isLasso: id === 'lasso',
+      style: 'width: 48px; height: 48px; border-radius: 14px; border: none; display: flex; align-items: center; justify-content: center; ' + (st.tool === id ? 'background: #8E36C9; color: #FFFFFF;' : 'background: transparent; color: #3D2A47;'),
+      pick: () => this.setState({ tool: id })
+    }));
+    const inks = [['#8E36C9', 'Encre violette'], ['#D6338A', 'Encre rose'], ['#3D2A47', 'Encre noire'], ['#2F6DB3', 'Encre bleue']].map(([c, label]) => ({
+      label,
+      style: 'width: 40px; height: 40px; border-radius: 999px; background: ' + c + '; border: 3px solid ' + (st.ink === c ? '#FFE07A' : '#FFFFFF') + '; box-shadow: 0 0 0 1px #EBD9F7;',
+      pick: () => this.setState({ ink: c })
+    }));
+    const sizes = [[1, 'Trait fin', 6], [2, 'Trait moyen', 10], [3, 'Trait épais', 16]].map(([id, label, d]) => ({
+      label,
+      style: 'width: 44px; height: 44px; border-radius: 12px; border: 2px solid ' + (st.size === id ? '#8E36C9' : 'transparent') + '; background: transparent; display: flex; align-items: center; justify-content: center;',
+      dot: 'display: block; width: ' + d + 'px; height: ' + d + 'px; border-radius: 999px; background: ' + st.ink + ';',
+      pick: () => this.setState({ size: id })
+    }));
+    return { tools, inks, sizes };
+  }
+}
+</script>
+</body>
+</html>

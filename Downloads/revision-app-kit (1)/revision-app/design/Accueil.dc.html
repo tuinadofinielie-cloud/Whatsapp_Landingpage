@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Accueil – mes matières</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Caveat:wght@500;700&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8E36C9}a:hover{color:#6E2299}
+.grid{background-color:#FFFFFF;background-image:linear-gradient(#EFE7F5 1px,transparent 1px),linear-gradient(90deg,#EFE7F5 1px,transparent 1px);background-size:18px 18px}
+</style>
+</helmet>
+<div style="width: 834px; height: 1194px; box-sizing: border-box; background: #FFF6FA; font-family: 'Nunito', system-ui, sans-serif; color: #3D2A47; display: flex; flex-direction: column; position: relative; overflow: hidden">
+
+  <svg width="96" height="60" viewBox="0 0 64 40" style="position: absolute; top: 34px; right: 44px; transform: rotate(10deg)" aria-hidden="true"><path d="M32 20C22 5 5 2 3 12c-2 10 15 18 29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M32 20C42 5 59 2 61 12c2 10-15 18-29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M29 22l-7 16 9-5z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M35 22l7 16-9-5z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><rect x="27" y="14" width="10" height="12" rx="4" fill="#D6338A"></rect></svg>
+  <svg width="34" height="34" viewBox="0 0 24 24" style="position: absolute; top: 120px; right: 160px" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="#FFE07A" stroke="#E0A800" stroke-width="1.2"></path></svg>
+
+  <div style="flex-grow: 1; padding: 44px 44px 0; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="display: flex; align-items: center; gap: 12px"><p style="margin: 0; font-size: 18px; color: #6B5A73; font-weight: 700">Jeudi 1er octobre</p><a href="Parametres.dc.html" aria-label="Réglages" style="width: 44px; height: 44px; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8E36C9" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"></path></svg></a></div>
+      <sc-if value="{{notEditing}}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{startEdit}}" aria-label="Modifier mon prénom" style="align-self: flex-start; border: none; background: transparent; padding: 0; text-align: left; display: flex; align-items: center; gap: 14px; min-height: 64px">
+          <span style="font-family: 'Dancing Script', cursive; font-size: 66px; line-height: 1.05; color: #C2185B">{{greeting}}</span>
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C2185B" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>
+        </button>
+        <sc-if value="{{noName}}" hint-placeholder-val="{{ true }}">
+          <span style="font-family: 'Caveat', cursive; font-size: 26px; color: #6E2299">← touche ici pour mettre ton prénom</span>
+        </sc-if>
+      </sc-if>
+      <sc-if value="{{editing}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 6px">
+          <label for="prenom" style="font-family: 'Dancing Script', cursive; font-size: 40px; color: #C2185B">Comment tu t'appelles ?</label>
+          <div style="display: flex; gap: 12px; align-items: center">
+            <div style="flex-grow: 1; border-radius: 18px; border: 7px solid #F9C6DE; overflow: hidden">
+              <input id="prenom" class="grid" value="{{draft}}" onChange="{{typeName}}" placeholder="Ton prénom" style="width: 100%; box-sizing: border-box; border: none; outline: none; padding: 10px 18px; font-family: 'Caveat', cursive; font-size: 40px; color: #3D2A47">
+            </div>
+            <button onClick="{{saveName}}" style="min-height: 64px; padding: 0 26px; border-radius: 18px; border: none; background: #C2185B; color: #FFFFFF; font-family: inherit; font-weight: 800; font-size: 18px">Enregistrer</button>
+          </div>
+          <span style="font-size: 14px; color: #6B5A73">Gardé uniquement sur cette tablette, pas de compte à créer.</span>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="border-radius: 22px; border: 10px solid #E4C8F7; overflow: hidden">
+      <div class="grid" style="padding: 24px 26px; display: flex; align-items: center; gap: 22px">
+        <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 14px; font-weight: 800; color: #8E36C9; text-transform: uppercase; letter-spacing: 0.08em">Aujourd'hui</span>
+          <p style="margin: 0; font-family: 'Caveat', cursive; font-size: 40px; line-height: 1.1">12 cartes à revoir · 1 cours prêt</p>
+          <p style="margin: 0; font-size: 15px; color: #6B5A73">5 jours de révision d'affilée, continue comme ça</p>
+        </div>
+        <a href="Revision.dc.html" style="min-height: 56px; padding: 0 26px; border-radius: 18px; background: #C2185B; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 18px; display: flex; align-items: center">Réviser</a>
+      </div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between">
+      <h2 style="margin: 0; font-family: 'Dancing Script', cursive; font-size: 44px; color: #8E36C9">Mes matières</h2>
+      <a href="Upload.dc.html" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #8E36C9; color: #8E36C9; text-decoration: none; font-weight: 800; font-size: 15px; display: flex; align-items: center">Importer un cours</a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+      <sc-for list="{{subjects}}" as="s" hint-placeholder-count="5">
+        <a href="Matiere.dc.html" style="{{s.frame}}">
+          <div class="grid" style="height: 100%; box-sizing: border-box; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between">
+            <span style="{{s.titleStyle}}">{{s.name}}</span>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <span style="font-size: 14px; font-weight: 700; color: #6B5A73">{{s.meta}}</span>
+              <div style="height: 8px; border-radius: 999px; background: #F3E3F9; overflow: hidden"><div style="{{s.bar}}"></div></div>
+            </div>
+          </div>
+        </a>
+      </sc-for>
+      <a href="NouvelleMatiere.dc.html" style="height: 168px; box-sizing: border-box; border-radius: 18px; border: 3px dashed #D9B6F2; background: transparent; color: #8E36C9; text-decoration: none; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">+ Nouvelle matière</a>
+    </div>
+  </div>
+
+  <nav style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #FFFFFF; border-top: 2px solid #F3E3F9; padding: 10px 24px 22px">
+    <a href="Accueil.dc.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #8E36C9; font-weight: 800; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#8E36C9" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Accueil</a>
+    <a href="Matiere.dc.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #6B5A73; font-weight: 700; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6B5A73" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"></path><path d="M4 21V5"></path></svg>Matières</a>
+    <a href="Revision.dc.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #6B5A73; font-weight: 700; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6B5A73" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="14" rx="2"></rect><path d="M7 6V4h14v14h-4"></path></svg>Réviser</a>
+    <a href="NotesListe.dc.html" style="min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-decoration: none; color: #6B5A73; font-weight: 700; font-size: 13px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#6B5A73" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg>Notes</a>
+  </nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":834,"height":1194}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { name: '', draft: '', editing: false }; }
+  renderVals() {
+    const { name, draft, editing } = this.state;
+    const list = [
+      { name: 'Introduction au droit', meta: '5 chapitres · 64 cartes', p: 58, c: '#E4C8F7', t: '#8E36C9' },
+      { name: 'Droit constitutionnel', meta: '4 chapitres · 47 cartes', p: 35, c: '#F9C6DE', t: '#C2185B' },
+      { name: 'Droit civil', meta: '3 chapitres · 39 cartes', p: 42, c: '#CFE3F7', t: '#2F6DB3' },
+      { name: 'Histoire des institutions', meta: '4 chapitres · 30 cartes', p: 20, c: '#F9C6DE', t: '#C2185B' },
+      { name: 'Économie politique', meta: '3 chapitres · 26 cartes', p: 70, c: '#E4C8F7', t: '#8E36C9' }
+    ];
+    return {
+      greeting: name ? 'Coucou ' + name + ' !' : 'Coucou toi !',
+      noName: !name,
+      editing,
+      notEditing: !editing,
+      draft,
+      startEdit: () => this.setState({ editing: true, draft: name }),
+      typeName: (e) => this.setState({ draft: e.target.value }),
+      saveName: () => this.setState({ name: draft.trim(), editing: false }),
+      subjects: list.map(s => ({
+        name: s.name,
+        meta: s.meta,
+        frame: 'height: 168px; display: block; border-radius: 18px; overflow: hidden; text-decoration: none; color: inherit; border: 7px solid ' + s.c + ';',
+        titleStyle: "font-family: 'Dancing Script', cursive; font-size: 34px; line-height: 1.05; color: " + s.t + ';',
+        bar: 'height: 100%; border-radius: 999px; background: ' + s.t + '; width: ' + s.p + '%;'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

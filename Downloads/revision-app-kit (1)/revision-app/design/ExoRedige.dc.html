@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Cas pratique – réponse rédigée</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Caveat:wght@500;700&amp;family=Nunito:wght@600;700;800&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8E36C9}a:hover{color:#6E2299}
+.grid{background-color:#FFFFFF;background-image:linear-gradient(#EFE7F5 1px,transparent 1px),linear-gradient(90deg,#EFE7F5 1px,transparent 1px);background-size:18px 18px}
+</style>
+</helmet>
+<div style="width: 834px; height: 1194px; box-sizing: border-box; background: #FFF6FA; font-family: 'Nunito', system-ui, sans-serif; color: #3D2A47; padding: 40px 44px; display: flex; flex-direction: column; position: relative; overflow: hidden; gap: 18px">
+  <svg width="40" height="40" viewBox="0 0 24 24" style="position: absolute; top: 60px; right: 60px; transform: rotate(12deg)" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" fill="#F9B4D6" stroke="#D6338A" stroke-width="1.5"></path></svg>
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <a href="ExosMatiere.dc.html" style="font-weight: 700; font-size: 16px; text-decoration: none; min-height: 44px; display: flex; align-items: center">‹ Mes exercices</a>
+    <h1 style="margin: 0; font-family: 'Dancing Script', cursive; font-size: 58px; line-height: 1.05; color: #8E36C9">Cas pratique</h1>
+    <div style="display: flex; gap: 8px">
+      <span style="font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #EBD9F7; color: #6E2299">Moyen</span>
+      <span style="font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #FCDCEB; color: #A3124B">Importé · TD n°2.pdf</span>
+      <span style="font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: #FFFFFF; border: 2px solid #EBD9F7; color: #6B5A73">Droit civil · Les incapacités</span>
+    </div>
+  </div>
+
+  <div style="border-radius: 18px; border: 7px solid #E4C8F7; overflow: hidden">
+    <div class="grid" style="padding: 18px 22px">
+      <span style="font-size: 13px; font-weight: 800; color: #8E36C9; text-transform: uppercase; letter-spacing: 0.08em">Énoncé</span>
+      <p style="margin: 6px 0 0; font-family: 'Caveat', cursive; font-size: 30px; line-height: 1.2">Paul, 17 ans, a vendu sans en parler à ses parents la moto héritée de son grand-père. Ses parents veulent récupérer la moto. Le peuvent-ils ?</p>
+    </div>
+  </div>
+
+  <div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: #FFFFFF; border: 2px solid #EBD9F7; color: #6E2299">1. Faits</span><span style="font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: #FFFFFF; border: 2px solid #EBD9F7; color: #6E2299">2. Problème de droit</span><span style="font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: #FFFFFF; border: 2px solid #EBD9F7; color: #6E2299">3. Règle</span><span style="font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: #FFFFFF; border: 2px solid #EBD9F7; color: #6E2299">4. Application</span><span style="font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; background: #FFFFFF; border: 2px solid #EBD9F7; color: #6E2299">5. Solution</span></div>
+
+  <sc-if value="{{writing}}" hint-placeholder-val="{{ true }}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 8px">
+      <label for="reponse" style="font-weight: 800; font-size: 15px; color: #6B5A73">Ma réponse</label>
+      <div style="flex-grow: 1; border-radius: 18px; border: 7px solid #F9C6DE; overflow: hidden">
+        <textarea id="reponse" class="grid" style="width: 100%; height: 100%; min-height: 380px; box-sizing: border-box; border: none; resize: none; outline: none; padding: 16px 20px; font-family: 'Caveat', cursive; font-size: 30px; line-height: 1.25; color: #3D2A47">Faits : Paul est mineur, il a vendu seul sa moto.
+Problème : un mineur peut-il vendre seul un bien ?
+Règle : le mineur est incapable…</textarea>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <button style="min-height: 60px; border-radius: 20px; border: 2px solid #8E36C9; background: #FFFFFF; color: #8E36C9; font-family: inherit; font-weight: 800; font-size: 17px">Avis de l'IA sur ma réponse</button>
+        <button onClick="{{showCorrige}}" style="min-height: 60px; border-radius: 20px; border: none; background: #8E36C9; color: #FFFFFF; font-family: inherit; font-weight: 800; font-size: 17px">Voir le corrigé</button>
+      </div>
+    </div>
+  </sc-if>
+
+  <sc-if value="{{corrected}}" hint-placeholder-val="{{ false }}">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 14px">
+      <div style="border-radius: 18px; border: 7px solid #E4C8F7; overflow: hidden">
+        <div class="grid" style="padding: 26px 22px 18px">
+          <div style="border: 2px solid #B86BE6; padding: 22px 20px 14px; position: relative"><span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #FFFFFF; padding: 0 12px; color: #8E36C9; font-weight: 800; font-size: 17px; white-space: nowrap">Corrigé du prof</span><p style="margin: 0 0 8px; font-size: 16px"><b>Problème de droit :</b> un mineur non émancipé peut-il vendre seul un bien qui lui appartient ?</p><p style="margin: 0 0 8px; font-size: 16px"><b>Règle :</b> le mineur non émancipé n'a pas la capacité d'exercice. Les actes graves, comme la vente d'un bien, sont faits par son représentant légal, avec les autorisations prévues par la loi.</p><p style="margin: 0 0 8px; font-size: 16px"><b>Application :</b> Paul, 17 ans, a vendu seul la moto : il n'avait pas la capacité de conclure cet acte.</p><p style="margin: 0; font-size: 16px"><b>Solution :</b> la vente encourt la nullité relative, que seuls Paul ou ses représentants légaux peuvent demander.</p></div>
+        </div>
+      </div>
+      <p style="margin: 0; font-weight: 800; font-size: 16px; color: #6B5A73; text-align: center">Comment ça s'est passé ?</p>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+        <a href="ExosMatiere.dc.html" style="min-height: 60px; border-radius: 20px; background: #FCDCEB; color: #A3124B; text-decoration: none; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">Raté</a>
+        <a href="ExosMatiere.dc.html" style="min-height: 60px; border-radius: 20px; background: #EBD9F7; color: #6E2299; text-decoration: none; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">À moitié</a>
+        <a href="ExosMatiere.dc.html" style="min-height: 60px; border-radius: 20px; background: #8E36C9; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center">Réussi</a>
+      </div>
+      <button onClick="{{backToWriting}}" style="min-height: 48px; border: none; background: transparent; color: #8E36C9; font-family: inherit; font-weight: 800; font-size: 16px">Revoir ma réponse</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":834,"height":1194}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { corrected: false }; }
+  renderVals() {
+    return {
+      writing: !this.state.corrected,
+      corrected: this.state.corrected,
+      showCorrige: () => this.setState({ corrected: true }),
+      backToWriting: () => this.setState({ corrected: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

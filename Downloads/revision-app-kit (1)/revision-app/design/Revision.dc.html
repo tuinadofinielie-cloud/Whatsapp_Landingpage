@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Révision – flashcard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Caveat:wght@500;700&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8E36C9}a:hover{color:#6E2299}
+.grid{background-color:#FFFFFF;background-image:linear-gradient(#EFE7F5 1px,transparent 1px),linear-gradient(90deg,#EFE7F5 1px,transparent 1px);background-size:18px 18px}
+</style>
+</helmet>
+<div style="width: 834px; height: 1194px; box-sizing: border-box; background: #FFF6FA; font-family: 'Nunito', system-ui, sans-serif; color: #3D2A47; padding: 40px 44px; display: flex; flex-direction: column; gap: 24px">
+
+  <div style="display: flex; align-items: center; gap: 16px">
+    <a href="Main.dc.html" aria-label="Fermer la révision" style="width: 48px; height: 48px; border-radius: 999px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8E36C9" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+    <div style="flex-grow: 1; height: 12px; border-radius: 999px; background: #F3E3F9; overflow: hidden"><div style="width: 33%; height: 100%; background: #D6338A; border-radius: 999px"></div></div>
+    <span style="font-weight: 800; color: #6B5A73">4 / 12</span>
+    <a href="FinRevision.dc.html" style="min-height: 44px; display: flex; align-items: center; font-weight: 800; font-size: 15px">Terminer</a>
+  </div>
+
+  <div style="flex-grow: 1; position: relative; border-radius: 22px; border: 12px solid #E4C8F7; overflow: visible">
+    <svg width="110" height="70" viewBox="0 0 64 40" style="position: absolute; top: -40px; left: -30px; transform: rotate(-14deg)" aria-hidden="true"><path d="M32 20C22 5 5 2 3 12c-2 10 15 18 29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M32 20C42 5 59 2 61 12c2 10-15 18-29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M29 22l-7 16 9-5z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M35 22l7 16-9-5z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><rect x="27" y="14" width="10" height="12" rx="4" fill="#D6338A"></rect></svg>
+    <svg width="44" height="44" viewBox="0 0 24 24" style="position: absolute; bottom: -18px; right: 28px; transform: rotate(10deg)" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" fill="#F9B4D6" stroke="#D6338A" stroke-width="1.5"></path></svg>
+
+    <div class="grid" style="height: 100%; box-sizing: border-box; border-radius: 10px; padding: 36px 40px; display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start">
+        <span style="font-size: 20px; font-weight: 700">Méthodes</span>
+        <span style="font-size: 13px; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: #EBD9F7; color: #6E2299">IA · Exponentielle.pdf</span>
+      </div>
+      <h2 style="margin: 0; text-align: center; font-family: 'Dancing Script', cursive; font-size: 60px; line-height: 1; color: #8E36C9">Exponentielle</h2>
+      <p style="margin: 0; text-align: center; font-size: 18px">Comment fait-on pour… ?</p>
+      <p style="margin: 8px 0 0; text-align: center; font-size: 22px; font-weight: 800"><span style="color: #8E36C9">Méthode 1 :</span> Résoudre une équation avec exp(x)</p>
+
+      <sc-if value="{{isFront}}" hint-placeholder-val="{{ true }}">
+        <div style="flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px">
+          <span style="font-size: 16px; font-weight: 800; color: #8E36C9; letter-spacing: 0.08em; text-transform: uppercase">Énoncé</span>
+          <p style="margin: 0; font-family: 'Caveat', cursive; font-size: 54px; color: #3D2A47">Résoudre e²ˣ = 7 , x ∈ ℝ</p>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{isBack}}" hint-placeholder-val="{{ false }}">
+        <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 22px; padding-top: 10px">
+          <div style="border: 2px solid #B86BE6; border-radius: 4px; padding: 22px 24px 18px; position: relative">
+            <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #FFFFFF; padding: 0 12px; color: #8E36C9; font-weight: 800; font-size: 18px">Étapes clés :</span>
+            <p style="margin: 0 0 8px; font-size: 17px">a) Rassembler les termes semblables.</p>
+            <p style="margin: 0 0 8px; font-size: 17px">b) Utiliser : <span style="font-family: 'Caveat', cursive; font-size: 28px; color: #C2185B">eᵃ = b ⟹ a = ln(b), b &gt; 0</span></p>
+            <p style="margin: 0; font-size: 17px">c) Résoudre l'équation simplifiée.</p>
+          </div>
+          <div style="border: 2px solid #B86BE6; border-radius: 4px; padding: 22px 24px 18px; position: relative">
+            <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #FFFFFF; padding: 0 12px; color: #8E36C9; font-weight: 800; font-size: 18px">Correction :</span>
+            <p style="margin: 0; font-family: 'Caveat', cursive; font-size: 38px; line-height: 1.4">e²ˣ = 7 ⟹ 2x = ln(7)</p>
+            <p style="margin: 0; font-family: 'Caveat', cursive; font-size: 38px; line-height: 1.4; padding-left: 130px">⟹ x = ln(7) / 2</p>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+
+  <sc-if value="{{isFront}}" hint-placeholder-val="{{ true }}">
+    <button onClick="{{flip}}" style="min-height: 64px; border-radius: 22px; border: none; background: #8E36C9; color: #FFFFFF; font-family: inherit; font-weight: 800; font-size: 20px">Retourner la carte</button>
+  </sc-if>
+  <sc-if value="{{isBack}}" hint-placeholder-val="{{ false }}">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px">
+      <button onClick="{{flip}}" style="min-height: 64px; border-radius: 20px; border: none; background: #FCDCEB; color: #A3124B; font-family: inherit; font-weight: 800; font-size: 18px">À revoir</button>
+      <button onClick="{{flip}}" style="min-height: 64px; border-radius: 20px; border: none; background: #EBD9F7; color: #6E2299; font-family: inherit; font-weight: 800; font-size: 18px">Moyen</button>
+      <button onClick="{{flip}}" style="min-height: 64px; border-radius: 20px; border: none; background: #8E36C9; color: #FFFFFF; font-family: inherit; font-weight: 800; font-size: 18px">Facile</button>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":834,"height":1194}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { back: false }; }
+  renderVals() {
+    return {
+      isFront: !this.state.back,
+      isBack: this.state.back,
+      flip: () => this.setState({ back: !this.state.back })
+    };
+  }
+}
+</script>
+</body>
+</html>

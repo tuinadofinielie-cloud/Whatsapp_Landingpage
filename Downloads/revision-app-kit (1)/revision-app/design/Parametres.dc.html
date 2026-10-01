@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Réglages</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Caveat:wght@500;700&amp;family=Nunito:wght@600;700;800&amp;family=Atkinson+Hyperlegible:wght@400;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8E36C9}a:hover{color:#6E2299}
+.grid{background-color:#FFFFFF;background-image:linear-gradient(#EFE7F5 1px,transparent 1px),linear-gradient(90deg,#EFE7F5 1px,transparent 1px);background-size:18px 18px}
+</style>
+</helmet>
+<div style="width: 834px; height: 1360px; box-sizing: border-box; background: #FFF6FA; font-family: 'Nunito', system-ui, sans-serif; color: #3D2A47; padding: 40px 44px; display: flex; flex-direction: column; position: relative; overflow: hidden; padding: 36px 44px; gap: 18px">
+  <svg width="84" height="52" viewBox="0 0 64 40" style="position: absolute; top: 34px; right: 48px; transform: rotate(10deg)" aria-hidden="true"><path d="M32 20C22 5 5 2 3 12c-2 10 15 18 29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M32 20C42 5 59 2 61 12c2 10-15 18-29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M29 22l-7 16 9-5z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M35 22l7 16-9-5z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><rect x="27" y="14" width="10" height="12" rx="4" fill="#D6338A"></rect></svg>
+  <div style="display: flex; flex-direction: column; gap: 2px">
+    <a href="Accueil.dc.html" style="font-weight: 700; font-size: 16px; text-decoration: none; min-height: 44px; display: flex; align-items: center">‹ Accueil</a>
+    <h1 style="margin: 0; font-family: 'Dancing Script', cursive; font-size: 60px; line-height: 1.05; color: #C2185B">Réglages</h1>
+  </div>
+
+  <div style="display: flex; gap: 14px; align-items: flex-end">
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 6px">
+      <label for="prenom" style="font-weight: 800; font-size: 15px; color: #6B5A73">Mon prénom</label>
+      <input id="prenom" value="{{name}}" onChange="{{typeName}}" style="min-height: 56px; box-sizing: border-box; border-radius: 16px; border: 2px solid #EBD9F7; background: #FFFFFF; padding: 0 18px; font-family: 'Caveat', cursive; font-size: 32px; color: #3D2A47; outline: none">
+    </div>
+  </div>
+
+  <h2 style="margin: 0; font-family: 'Dancing Script', cursive; font-size: 38px; color: #8E36C9">Lecture</h2>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-weight: 800; font-size: 15px; color: #6B5A73">Taille du texte</span>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{sizes}}" as="s" hint-placeholder-count="4">
+        <button onClick="{{s.pick}}" style="{{s.style}}"><span style="{{s.aStyle}}">A</span><span style="display: block; font-size: 13px; font-weight: 800">{{s.label}}</span></button>
+      </sc-for>
+    </div>
+  </div>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-weight: 800; font-size: 15px; color: #6B5A73">Police</span>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+      <sc-for list="{{fonts}}" as="f" hint-placeholder-count="3">
+        <button onClick="{{f.pick}}" style="{{f.style}}"><span style="{{f.sample}}">Aa</span><span style="display: block; font-family: 'Nunito', sans-serif; font-size: 14px; font-weight: 800">{{f.label}}</span><span style="display: block; font-family: 'Nunito', sans-serif; font-size: 12px; font-weight: 700; color: #6B5A73">{{f.hint}}</span></button>
+      </sc-for>
+    </div>
+  </div>
+  <label style="display: flex; align-items: center; gap: 12px; min-height: 44px; font-weight: 700; font-size: 16px"><input type="checkbox" checked="{{allUi}}" onChange="{{toggleUi}}" style="width: 24px; height: 24px; accent-color: #8E36C9">Agrandir aussi les menus et les boutons</label>
+
+  <div style="border-radius: 20px; border: 9px solid #E4C8F7; overflow: hidden">
+    <div class="grid" style="padding: 18px 22px; display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 12px; font-weight: 800; color: #8E36C9; text-transform: uppercase; letter-spacing: 0.08em">Aperçu</span>
+      <p style="{{previewQ}}">Qu'est-ce qu'une Constitution rigide ?</p>
+      <p style="{{previewA}}">Une Constitution qu'on ne peut modifier que par une procédure spéciale, plus lourde que celle des lois ordinaires.</p>
+    </div>
+  </div>
+
+  <h2 style="margin: 0; font-family: 'Dancing Script', cursive; font-size: 38px; color: #C2185B">Sauvegarde</h2>
+  <div style="border-radius: 18px; background: #FFFBEA; border: 2px solid #FFE07A; padding: 12px 16px; font-size: 15px; font-weight: 700; color: #5C4300">Tout est rangé sur cette tablette. Fais une sauvegarde pour ne rien perdre si elle est réinitialisée. Dernière sauvegarde : jamais.</div>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+    <button style="min-height: 56px; border-radius: 18px; border: none; background: #C2185B; color: #FFFFFF; font-family: inherit; font-weight: 800; font-size: 16px">Exporter une sauvegarde</button>
+    <button style="min-height: 56px; border-radius: 18px; border: 2px solid #C2185B; background: #FFFFFF; color: #C2185B; font-family: inherit; font-weight: 800; font-size: 16px">Restaurer une sauvegarde</button>
+  </div>
+  <p style="margin: 0; font-size: 14px; color: #6B5A73; text-align: center">6 cours générés par l'IA ce mois-ci</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":834,"height":1360}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { name: '[PRÉNOM]', size: 1, font: 'caveat', allUi: false }; }
+  renderVals() {
+    const st = this.state;
+    const fams = {
+      caveat: { css: "'Caveat', cursive", base: 36, label: 'Manuscrite', hint: 'comme les fiches' },
+      nunito: { css: "'Nunito', sans-serif", base: 24, label: 'Arrondie', hint: 'douce et nette' },
+      atkinson: { css: "'Atkinson Hyperlegible', sans-serif", base: 24, label: 'Très lisible', hint: 'pensée pour la vue' }
+    };
+    const f = fams[st.font];
+    const sel = (on) => 'border-radius: 16px; padding: 10px 6px; font-family: inherit; color: #3D2A47; ' + (on ? 'background: #FFFFFF; border: 3px solid #8E36C9;' : 'background: #FFFFFF; border: 3px solid #F3E3F9;');
+    const sizes = [[0.9, 'Petit', 18], [1, 'Normal', 24], [1.25, 'Grand', 32], [1.5, 'Très grand', 40]].map(([v, label, px]) => ({
+      label, style: sel(st.size === v) + ' min-height: 84px;',
+      aStyle: "display: block; font-family: " + f.css + "; font-weight: 700; line-height: 1.1; font-size: " + px + "px;",
+      pick: () => this.setState({ size: v })
+    }));
+    const fonts = Object.keys(fams).map(k => ({
+      label: fams[k].label, hint: fams[k].hint, style: sel(st.font === k) + ' min-height: 110px;',
+      sample: "display: block; font-family: " + fams[k].css + "; font-size: " + (k === 'caveat' ? 40 : 30) + "px; font-weight: 700; line-height: 1.2;",
+      pick: () => this.setState({ font: k })
+    }));
+    const q = Math.round(f.base * st.size), a = Math.round((f.base - (st.font === 'caveat' ? 6 : 4)) * st.size);
+    return {
+      name: st.name,
+      typeName: (e) => this.setState({ name: e.target.value }),
+      allUi: st.allUi,
+      toggleUi: () => this.setState({ allUi: !st.allUi }),
+      sizes, fonts,
+      previewQ: 'margin: 0; font-family: ' + f.css + '; font-weight: 700; font-size: ' + q + 'px; line-height: 1.2; color: #3D2A47;',
+      previewA: 'margin: 0; font-family: ' + f.css + '; font-size: ' + a + 'px; line-height: 1.3; color: #6E2299;'
+    };
+  }
+}
+</script>
+</body>
+</html>

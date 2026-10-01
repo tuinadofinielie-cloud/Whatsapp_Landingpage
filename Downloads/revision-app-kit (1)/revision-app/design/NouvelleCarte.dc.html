@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Nouvelle flashcard</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Caveat:wght@500;700&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8E36C9}a:hover{color:#6E2299}
+.grid{background-color:#FFFFFF;background-image:linear-gradient(#EFE7F5 1px,transparent 1px),linear-gradient(90deg,#EFE7F5 1px,transparent 1px);background-size:18px 18px}
+</style>
+</helmet>
+<div style="width: 834px; height: 1194px; box-sizing: border-box; background: #FFF6FA; font-family: 'Nunito', system-ui, sans-serif; color: #3D2A47; padding: 40px 44px; display: flex; flex-direction: column; gap: 20px; position: relative; overflow: hidden">
+
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <a href="Main.dc.html" style="font-weight: 700; font-size: 16px; text-decoration: none; min-height: 44px; display: flex; align-items: center">‹ Exponentielle</a>
+    <h1 style="margin: 0; font-family: 'Dancing Script', cursive; font-size: 60px; line-height: 1.05; color: #C2185B">Ma nouvelle carte</h1>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap">
+    <span style="font-weight: 800; font-size: 14px; color: #6B5A73; margin-right: 4px">Cadre</span>
+    <sc-for list="{{frames}}" as="f" hint-placeholder-count="3">
+      <button onClick="{{f.pick}}" aria-label="{{f.label}}" style="{{f.style}}"></button>
+    </sc-for>
+    <div style="width: 1px; height: 28px; background: #EBD9F7; margin: 0 6px"></div>
+    <button style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: none; background: #FFFFFF; color: #3D2A47; font-family: inherit; font-weight: 800; font-size: 14px">Étapes clés</button>
+    <button style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: none; background: #FFFFFF; color: #3D2A47; font-family: inherit; font-weight: 800; font-size: 14px">Exemple</button>
+    <button style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: none; background: #FFFFFF; color: #3D2A47; font-family: 'Caveat', cursive; font-weight: 700; font-size: 22px">√ x² ∞</button>
+    <button aria-label="Ajouter un sticker" style="width: 44px; height: 44px; border-radius: 12px; border: none; background: #FFF0F6; display: flex; align-items: center; justify-content: center"><svg width="30" height="19" viewBox="0 0 64 40" aria-hidden="true"><path d="M32 20C22 5 5 2 3 12c-2 10 15 18 29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M32 20C42 5 59 2 61 12c2 10-15 18-29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><rect x="27" y="14" width="10" height="12" rx="4" fill="#D6338A"></rect></svg></button>
+  </div>
+
+  <label style="display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 15px; color: #6B5A73">Recto · la question
+    <div style="{{frameStyle}}">
+      <div class="grid" style="padding: 18px 22px">
+        <textarea rows="3" style="width: 100%; box-sizing: border-box; border: none; background: transparent; resize: none; font-family: 'Caveat', cursive; font-size: 38px; line-height: 1.2; color: #3D2A47; outline: none">Comment lever l'indétermination « ∞ − ∞ » dans √a − √b ?</textarea>
+      </div>
+    </div>
+  </label>
+
+  <label style="flex-grow: 1; display: flex; flex-direction: column; gap: 8px; font-weight: 800; font-size: 15px; color: #6B5A73">Verso · la réponse
+    <div style="{{frameStyleGrow}}">
+      <div class="grid" style="height: 100%; box-sizing: border-box; padding: 22px 24px; display: flex; flex-direction: column; gap: 18px">
+        <div style="border: 2px solid #B86BE6; padding: 22px 18px 14px; position: relative">
+          <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #FFFFFF; padding: 0 12px; color: #8E36C9; font-weight: 800; font-size: 17px">Étapes clés :</span>
+          <p style="margin: 0; font-family: 'Caveat', cursive; font-size: 30px; line-height: 1.35; color: #3D2A47">a) multiplier par (√a + √b) / (√a + √b)<br>b) (a − b)(a + b) = a² − b²<br>c) calculer la limite</p>
+        </div>
+        <textarea rows="3" style="width: 100%; box-sizing: border-box; border: none; background: transparent; resize: none; font-family: 'Caveat', cursive; font-size: 30px; line-height: 1.3; color: #3D2A47; outline: none">Astuce : ne pas oublier les parenthèses !</textarea>
+      </div>
+    </div>
+  </label>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+    <button style="min-height: 60px; border-radius: 20px; border: 2px solid #8E36C9; background: #FFFFFF; color: #8E36C9; font-family: inherit; font-weight: 800; font-size: 18px">Enregistrer et en créer une autre</button>
+    <a href="Main.dc.html" style="min-height: 60px; border-radius: 20px; background: #C2185B; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center">Enregistrer la carte</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":834,"height":1194}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { frame: '#F9C6DE' }; }
+  renderVals() {
+    const cur = this.state.frame;
+    const frames = [['#F9C6DE', 'Cadre rose'], ['#E4C8F7', 'Cadre lilas'], ['#CFE3F7', 'Cadre bleu ciel']].map(([c, label]) => ({
+      label,
+      style: 'width: 44px; height: 44px; border-radius: 999px; background: ' + c + '; border: 3px solid ' + (cur === c ? '#3D2A47' : '#FFFFFF') + ';',
+      pick: () => this.setState({ frame: c })
+    }));
+    return {
+      frames,
+      frameStyle: 'border-radius: 18px; overflow: hidden; border: 9px solid ' + cur + ';',
+      frameStyleGrow: 'flex-grow: 1; border-radius: 18px; overflow: hidden; border: 9px solid ' + cur + ';'
+    };
+  }
+}
+</script>
+</body>
+</html>

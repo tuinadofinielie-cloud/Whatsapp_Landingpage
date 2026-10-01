@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Notes – Limites de fonctions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Caveat:wght@500;700&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8E36C9}a:hover{color:#6E2299}
+.grid{background-color:#FFFFFF;background-image:linear-gradient(#EFE7F5 1px,transparent 1px),linear-gradient(90deg,#EFE7F5 1px,transparent 1px);background-size:18px 18px}
+</style>
+</helmet>
+<div style="width: 834px; height: 1194px; box-sizing: border-box; background: #FFF6FA; font-family: 'Nunito', system-ui, sans-serif; color: #3D2A47; padding: 32px 36px; display: flex; flex-direction: column; gap: 18px">
+
+  <div style="display: flex; align-items: center; gap: 12px">
+    <a href="NotesListe.dc.html" style="font-weight: 700; font-size: 16px; text-decoration: none; min-height: 44px; display: flex; align-items: center">‹ Mes notes</a>
+    <div style="flex-grow: 1"></div>
+    <span style="font-size: 14px; font-weight: 700; color: #6B5A73; display: flex; align-items: center; gap: 6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#6B5A73" stroke-width="2" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Enregistré sur la tablette</span>
+    <a href="NouvelleCarte.dc.html" style="min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2px solid #8E36C9; background: #FFFFFF; color: #8E36C9; text-decoration: none; font-weight: 800; font-size: 15px; display: flex; align-items: center">Créer une flashcard</a>
+  </div>
+
+  <div style="display: flex; align-items: center; gap: 8px; background: #FFFFFF; border-radius: 18px; padding: 8px 12px">
+    <button style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: none; background: #F3E3F9; color: #6E2299; font-family: 'Dancing Script', cursive; font-weight: 700; font-size: 22px">Titre</button>
+    <button style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: none; background: transparent; color: #3D2A47; font-family: inherit; font-weight: 800; font-size: 15px">Étapes clés</button>
+    <button style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: none; background: transparent; color: #3D2A47; font-family: inherit; font-weight: 800; font-size: 15px">Exemple</button>
+    <button style="min-height: 44px; padding: 0 14px; border-radius: 12px; border: none; background: transparent; color: #3D2A47; font-family: 'Caveat', cursive; font-weight: 700; font-size: 24px">Manuscrit</button>
+    <div style="width: 1px; height: 28px; background: #EBD9F7"></div>
+    <button aria-label="Encre violette" style="width: 44px; height: 44px; border-radius: 999px; border: 3px solid #3D2A47; background: #8E36C9"></button>
+    <button aria-label="Encre rose" style="width: 44px; height: 44px; border-radius: 999px; border: 3px solid #FFFFFF; background: #D6338A"></button>
+    <button aria-label="Encre noire" style="width: 44px; height: 44px; border-radius: 999px; border: 3px solid #FFFFFF; background: #3D2A47"></button>
+  </div>
+
+  <div style="flex-grow: 1; border-radius: 18px; border: 12px solid #E4C8F7; position: relative">
+    <svg width="80" height="50" viewBox="0 0 64 40" style="position: absolute; top: -30px; right: 30px; transform: rotate(14deg)" aria-hidden="true"><path d="M32 20C22 5 5 2 3 12c-2 10 15 18 29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M32 20C42 5 59 2 61 12c2 10-15 18-29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M29 22l-7 16 9-5z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M35 22l7 16-9-5z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><rect x="27" y="14" width="10" height="12" rx="4" fill="#D6338A"></rect></svg>
+    <svg width="40" height="40" viewBox="0 0 24 24" style="position: absolute; bottom: 120px; right: -22px" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="#FFE07A" stroke="#E0A800" stroke-width="1.2"></path></svg>
+
+    <div class="grid" style="height: 100%; box-sizing: border-box; border-radius: 6px; padding: 30px 34px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end">
+        <span style="font-size: 20px; font-weight: 700">Méthodes</span>
+        <h1 style="margin: 0; font-family: 'Dancing Script', cursive; font-size: 54px; line-height: 1; color: #8E36C9">Limites de fonctions</h1>
+      </div>
+      <p style="margin: 0; text-align: right; font-size: 17px">Comment fait-on pour… ?</p>
+      <p style="margin: 6px 0 0; text-align: center; font-size: 21px; font-weight: 800"><span style="color: #8E36C9">Méthode 3 :</span> Lever une indétermination<br>Quantité conjuguée</p>
+
+      <div style="border: 2px solid #B86BE6; padding: 24px 22px 18px; position: relative; margin-top: 8px">
+        <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #FFFFFF; padding: 0 12px; color: #8E36C9; font-weight: 800; font-size: 18px">Étapes clés :</span>
+        <p style="margin: 0 0 6px; font-size: 16px">• Si <span style="font-family: 'Caveat', cursive; font-size: 26px; color: #8E36C9">√a − √b</span> est une forme indéterminée « ∞ − ∞ »</p>
+        <p style="margin: 0 0 6px; font-size: 16px">a) Multiplier par la quantité conjuguée : <span style="font-family: 'Caveat', cursive; font-size: 26px; color: #8E36C9">(√a − √b) × (√a + √b) / (√a + √b)</span></p>
+        <p style="margin: 0 0 6px; font-size: 16px">b) Identité remarquable : <span style="font-family: 'Caveat', cursive; font-size: 26px; color: #8E36C9">(a − b)(a + b) = a² − b²</span></p>
+        <p style="margin: 0; font-size: 16px">c) Calculer la limite de la nouvelle expression</p>
+      </div>
+
+      <div style="border: 2px solid #B86BE6; padding: 24px 22px 18px; position: relative; margin-top: 12px">
+        <span style="position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #FFFFFF; padding: 0 12px; color: #8E36C9; font-weight: 800; font-size: 18px">Exemple type BAC :</span>
+        <p style="margin: 0 0 4px; font-size: 16px"><b>Énoncé :</b> Déterminer la limite de <span style="font-family: 'Caveat', cursive; font-size: 26px">f(x) = √x − √(x+1)</span> quand x → +∞</p>
+        <p style="margin: 0; font-family: 'Caveat', cursive; font-size: 30px; line-height: 1.35">f(x) = (x − (x+1)) / (√x + √(x+1)) = −1 / (√x + √(x+1))</p>
+        <p style="margin: 0; font-family: 'Caveat', cursive; font-size: 30px; line-height: 1.35">Donc lim f(x) = 0 <span style="font-size: 22px; color: #C2185B">← ne pas oublier les parenthèses !</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div style="background: #FFFFFF; border-radius: 18px; padding: 10px 16px; display: flex; align-items: center; gap: 10px">
+    <span style="font-weight: 800; font-size: 15px; color: #6B5A73; margin-right: 6px">Stickers</span>
+    <button aria-label="Sticker nœud" style="width: 56px; height: 56px; border-radius: 14px; border: none; background: #FFF0F6; display: flex; align-items: center; justify-content: center"><svg width="40" height="25" viewBox="0 0 64 40" aria-hidden="true"><path d="M32 20C22 5 5 2 3 12c-2 10 15 18 29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><path d="M32 20C42 5 59 2 61 12c2 10-15 18-29 8z" fill="#F9B4D6" stroke="#D6338A" stroke-width="2"></path><rect x="27" y="14" width="10" height="12" rx="4" fill="#D6338A"></rect></svg></button>
+    <button aria-label="Sticker nœud lilas" style="width: 56px; height: 56px; border-radius: 14px; border: none; background: #F6EDFC; display: flex; align-items: center; justify-content: center"><svg width="40" height="25" viewBox="0 0 64 40" aria-hidden="true"><path d="M32 20C22 5 5 2 3 12c-2 10 15 18 29 8z" fill="#DDB8F5" stroke="#8E36C9" stroke-width="2"></path><path d="M32 20C42 5 59 2 61 12c2 10-15 18-29 8z" fill="#DDB8F5" stroke="#8E36C9" stroke-width="2"></path><rect x="27" y="14" width="10" height="12" rx="4" fill="#8E36C9"></rect></svg></button>
+    <button aria-label="Sticker cœur" style="width: 56px; height: 56px; border-radius: 14px; border: none; background: #FFF0F6; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z" fill="#F9B4D6" stroke="#D6338A" stroke-width="1.5"></path></svg></button>
+    <button aria-label="Sticker fraise" style="width: 56px; height: 56px; border-radius: 14px; border: none; background: #FFF0F6; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22c-4 0-8-5-8-10 0-3 3.5-4.5 8-4.5S20 9 20 12c0 5-4 10-8 10z" fill="#F26D8F" stroke="#C2185B" stroke-width="1.2"></path><path d="M8 7.5L6 4l4 1.5L12 2l2 3.5L18 4l-2 3.5z" fill="#7CC68A" stroke="#3E8E4F" stroke-width="1"></path><circle cx="9" cy="12" r="0.8" fill="#FFF3B0"></circle><circle cx="14" cy="11" r="0.8" fill="#FFF3B0"></circle><circle cx="11.5" cy="15.5" r="0.8" fill="#FFF3B0"></circle><circle cx="15" cy="16" r="0.8" fill="#FFF3B0"></circle><circle cx="8.5" cy="17" r="0.8" fill="#FFF3B0"></circle></svg></button>
+    <button aria-label="Sticker étoile" style="width: 56px; height: 56px; border-radius: 14px; border: none; background: #FFFBEA; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="#FFE07A" stroke="#E0A800" stroke-width="1.2"></path></svg></button>
+    <button aria-label="Sticker nuage" style="width: 56px; height: 56px; border-radius: 14px; border: none; background: #EEF5FF; display: flex; align-items: center; justify-content: center"><svg width="36" height="28" viewBox="0 0 32 24" aria-hidden="true"><path d="M9 20a6 6 0 0 1-.5-12A8 8 0 0 1 24 9a5.5 5.5 0 0 1-.5 11z" fill="#FFFFFF" stroke="#8FB4E8" stroke-width="1.5"></path></svg></button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":834,"height":1194}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

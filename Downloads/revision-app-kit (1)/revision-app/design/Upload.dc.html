@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Importer un cours</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&amp;family=Caveat:wght@500;700&amp;family=Nunito:wght@600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#8E36C9}a:hover{color:#6E2299}
+.grid{background-color:#FFFFFF;background-image:linear-gradient(#EFE7F5 1px,transparent 1px),linear-gradient(90deg,#EFE7F5 1px,transparent 1px);background-size:18px 18px}
+</style>
+</helmet>
+<div style="width: 834px; height: 1194px; box-sizing: border-box; background: #FFF6FA; font-family: 'Nunito', system-ui, sans-serif; color: #3D2A47; padding: 40px 44px; display: flex; flex-direction: column; gap: 22px; position: relative; overflow: hidden">
+
+  <svg width="54" height="42" viewBox="0 0 32 24" style="position: absolute; top: 56px; right: 70px" aria-hidden="true"><path d="M9 20a6 6 0 0 1-.5-12A8 8 0 0 1 24 9a5.5 5.5 0 0 1-.5 11z" fill="#FFFFFF" stroke="#8FB4E8" stroke-width="1.5"></path></svg>
+
+  <div style="display: flex; flex-direction: column; gap: 4px">
+    <a href="Matiere.dc.html" style="font-weight: 700; font-size: 16px; text-decoration: none; min-height: 44px; display: flex; align-items: center">‹ Mathématiques</a>
+    <h1 style="margin: 0; font-family: 'Dancing Script', cursive; font-size: 60px; line-height: 1.05; color: #C2185B">Importer un cours</h1>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 800; font-size: 14px; color: #6B5A73">Matière
+      <select style="min-height: 52px; border-radius: 14px; border: 2px solid #EBD9F7; background: #FFFFFF; padding: 0 14px; font-family: inherit; font-size: 16px; font-weight: 700; color: #3D2A47"><option>Mathématiques</option><option>Physique-Chimie</option></select>
+    </label>
+    <label style="display: flex; flex-direction: column; gap: 6px; font-weight: 800; font-size: 14px; color: #6B5A73">Chapitre
+      <select style="min-height: 52px; border-radius: 14px; border: 2px solid #EBD9F7; background: #FFFFFF; padding: 0 14px; font-family: inherit; font-size: 16px; font-weight: 700; color: #3D2A47"><option>Exponentielle</option><option>+ Nouveau chapitre</option></select>
+    </label>
+  </div>
+
+  <a href="NouveauChapitre.dc.html" style="align-self: flex-end; margin-top: -12px; min-height: 44px; display: flex; align-items: center; font-weight: 800; font-size: 15px">+ Nouveau chapitre</a>
+
+  <div style="border-radius: 22px; border: 3px dashed #D9B6F2; background: #FFFFFF; padding: 22px; display: flex; align-items: center; gap: 18px">
+    <div style="width: 64px; height: 64px; border-radius: 16px; background: #FFE9D6; color: #9A4A0F; font-weight: 800; font-size: 14px; display: flex; align-items: center; justify-content: center">PPTX</div>
+    <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+      <span style="font-weight: 800; font-size: 18px">Méthodes exponentielle.pptx</span>
+      <span style="font-size: 14px; color: #6B5A73">18 diapos · découpé en 4 parties</span>
+    </div>
+    <button style="min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid #EBD9F7; background: #FFFFFF; color: #6B5A73; font-family: inherit; font-weight: 800; font-size: 14px">Changer</button>
+  </div>
+  <p style="margin: -10px 0 0; font-size: 14px; color: #6B5A73; text-align: center">PDF, Word ou PowerPoint · connexion nécessaire uniquement pour la génération</p>
+
+  <div style="flex-grow: 1; border-radius: 22px; border: 10px solid #E4C8F7; overflow: hidden">
+    <div class="grid" style="height: 100%; box-sizing: border-box; padding: 24px 26px; display: flex; flex-direction: column; gap: 16px">
+      <div style="display: flex; align-items: baseline; justify-content: space-between">
+        <h2 style="margin: 0; font-family: 'Dancing Script', cursive; font-size: 42px; color: #8E36C9">Génération en cours…</h2>
+        <span style="font-family: 'Caveat', cursive; font-size: 30px; font-weight: 700; color: #C2185B">2 / 4</span>
+      </div>
+      <div style="height: 12px; border-radius: 999px; background: #F3E3F9; overflow: hidden"><div style="width: 55%; height: 100%; background: #D6338A; border-radius: 999px"></div></div>
+
+      <sc-for list="{{parts}}" as="p" hint-placeholder-count="4">
+        <div style="background: #FFFFFF; border-radius: 16px; border: 2px solid #F3E3F9; padding: 14px 18px; display: flex; align-items: center; gap: 14px">
+          <span style="{{p.dotStyle}}">{{p.icon}}</span>
+          <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px">
+            <span style="font-weight: 800; font-size: 17px">{{p.title}}</span>
+            <span style="font-size: 14px; color: #6B5A73">{{p.meta}}</span>
+          </div>
+          <span style="{{p.badgeStyle}}">{{p.badge}}</span>
+        </div>
+      </sc-for>
+
+      <div style="flex-grow: 1"></div>
+      <p style="margin: 0; font-family: 'Caveat', cursive; font-size: 28px; text-align: center; color: #6E2299">Tu peux déjà réviser ce qui est prêt, le reste arrive !</p>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+    <a href="Resume.dc.html" style="min-height: 60px; border-radius: 20px; border: 2px solid #8E36C9; background: #FFFFFF; color: #8E36C9; text-decoration: none; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center">Voir le résumé</a>
+    <a href="Revision.dc.html" style="min-height: 60px; border-radius: 20px; background: #C2185B; color: #FFFFFF; text-decoration: none; font-weight: 800; font-size: 18px; display: flex; align-items: center; justify-content: center">Réviser les 14 cartes prêtes</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":834,"height":1194}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const base = 'width: 40px; height: 40px; border-radius: 999px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 18px; ';
+    const chip = 'font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; ';
+    const st = {
+      done: { icon: '✓', dot: base + 'background: #8E36C9; color: #FFFFFF;', badge: chip + 'background: #EBD9F7; color: #6E2299;' },
+      run: { icon: '…', dot: base + 'background: #FFE07A; color: #5C4300;', badge: chip + 'background: #FFFBEA; color: #7A5A00; border: 2px solid #FFE07A;' },
+      wait: { icon: '·', dot: base + 'background: #F3E3F9; color: #6B5A73;', badge: chip + 'background: #F6F0FA; color: #6B5A73;' }
+    };
+    const parts = [
+      { title: 'Définition et courbe', meta: 'Diapos 1 à 4', s: 'done', badge: '6 cartes' },
+      { title: 'Propriétés algébriques', meta: 'Diapos 5 à 9', s: 'done', badge: '8 cartes' },
+      { title: 'Dérivation', meta: 'Diapos 10 à 13', s: 'run', badge: 'En cours' },
+      { title: 'Limites et croissances comparées', meta: 'Diapos 14 à 18', s: 'wait', badge: 'En attente' }
+    ].map(p => ({ ...p, icon: st[p.s].icon, dotStyle: st[p.s].dot, badgeStyle: st[p.s].badge }));
+    return { parts };
+  }
+}
+</script>
+</body>
+</html>
